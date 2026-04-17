@@ -1,0 +1,21 @@
+# tilbud-radar — gitignore for plug-and-play deployment
+
+# Personlig konfigurasjon
+config.yaml
+.env
+
+# State / cache
+.*_seen.json
+*.log
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+
+# Editor / OS
+.DS_Store
+.vscode/
+.idea/

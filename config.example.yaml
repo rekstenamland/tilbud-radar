@@ -1,0 +1,79 @@
+# tilbud-radar — eksempel-konfigurasjon
+#
+# Kopier denne til config.yaml og rediger. config.yaml er gitignored.
+
+# ── Geo ──────────────────────────────────────────────────────────────────────
+# eTilbudsavis returnerer tilbud fra fysiske butikker innenfor radius_km
+# fra (lat, lon). Bruk Google Maps for å finne koordinatene dine.
+location:
+  lat: 59.9139    # Oslo sentrum (eksempel)
+  lon: 10.7522
+  radius_km: 30
+
+# ── E-post-overskrift ────────────────────────────────────────────────────────
+title: "Tilbudsradar"
+footer: "Data fra eTilbudsavis"
+
+# ── Produkter du vil tracke ──────────────────────────────────────────────────
+# Hvert produkt har:
+#   name              — vises som overskrift i e-posten
+#   icon              — emoji (valgfri)
+#   queries           — søkestrenger sendt til Tjek API (alle resultater slås sammen)
+#   filter_keywords   — (valgfri) treff må inneholde MINST ett av disse ordene
+#   require_all_keywords — (valgfri) treff må inneholde ALLE disse ordene
+#   price_min         — (valgfri) ekskluder treff under denne prisen (NOK)
+#   price_max         — (valgfri) ekskluder treff over denne prisen (NOK)
+#   require_size_g    — (valgfri) treff må nevne en pakkestørrelse ≥ N gram
+#
+# Tips: start med 5–8 produkter du faktisk kjøper. Færre = mindre støy.
+products:
+  - name: "Friele Kaffe"
+    icon: "☕"
+    queries: ["friele"]
+    filter_keywords: ["friele"]
+
+  - name: "Jacobs Kraft"
+    icon: "🍲"
+    queries:
+      - "jacobs kraft"
+      - "jacobs oksekraft"
+      - "jacobs kyllingkraft"
+      - "jacobs grønnsakskraft"
+      - "jacobs buljong"
+    filter_keywords: ["jacobs"]
+
+  - name: "Lambi toalettpapir (storpakke)"
+    icon: "🧻"
+    queries: ["lambi toalettpapir", "lambi"]
+    filter_keywords: ["lambi"]
+    price_min: 100
+    price_max: 199
+
+  - name: "Brett med brus (24-pack)"
+    icon: "🥤"
+    queries:
+      - "pepsi max brett"
+      - "coca-cola brett"
+      - "solo brus brett"
+      - "brus 24 pack"
+    filter_keywords: ["brett", "24 pk", "24pk", "24-pk", "24 stk", "24x"]
+    price_min: 90
+
+  - name: "Sensitiv tøyvask"
+    icon: "🧺"
+    queries:
+      - "omo sensitive"
+      - "neutral vaskemiddel"
+      - "persil sensitive"
+      - "sensitiv vask"
+
+  - name: "Gilde Bacon"
+    icon: "🥓"
+    queries: ["gilde stjernebacon", "stjernebacon", "gilde ternet bacon"]
+    filter_keywords: ["stjernebacon", "ternet bacon"]
+
+  - name: "Tine Yoghurt / Skyr / Cottage Cheese"
+    icon: "🥛"
+    queries: ["tine yoghurt", "tine skyr", "tine cottage cheese", "skyr barn"]
+    filter_keywords: ["tine", "skyr", "yoghurt", "cottage"]
+    require_size_g: 500
