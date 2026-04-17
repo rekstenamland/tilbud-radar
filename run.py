@@ -16,6 +16,8 @@ import argparse
 import os
 import smtplib
 import sys
+import tempfile
+import webbrowser
 from datetime import datetime, timedelta, timezone
 from email.mime.multipart import MIMEMultipart
 from email.mime.text import MIMEText
@@ -98,8 +100,12 @@ def main() -> None:
     subject = f"🛒 {title} – {now.day}. {MONTHS_NO[now.month]}"
 
     if args.dry_run:
-        print("\n--- DRY RUN — HTML output ---\n")
-        print(html)
+        tmp = tempfile.NamedTemporaryFile("w", suffix=".html", delete=False, encoding="utf-8")
+        tmp.write(html)
+        tmp.close()
+        print(f"\n✓ Forhåndsvisning lagret: {tmp.name}")
+        webbrowser.open(f"file://{tmp.name}")
+        print("  Åpnet i nettleseren. Kjør uten --dry-run for å sende e-post.")
         return
 
     sender = env("SMTP_SENDER")

@@ -16,26 +16,33 @@ Folk som handler regelmessig, vet hva de pleier å kjøpe, og er lei av å bla s
 
 ## Eksempel-output
 
-![Sample](./examples/sample-output.png)
+Åpne `examples/sample-output.html` i nettleseren for å se en ekte rapport.
 
-(Eller åpne `examples/sample-output.html` i nettleseren for live-versjonen.)
-
-## Install
+## Quickstart (2 minutter)
 
 ```bash
 git clone https://github.com/rekstenamland/tilbud-radar.git
 cd tilbud-radar
+bash setup.sh
+```
+
+`setup.sh` spør etter lokasjon og produkter, bygger `config.yaml`, kjører en forhåndsvisning som åpnes direkte i nettleseren — alt interaktivt, ingen manuell redigering.
+
+## Manuelt oppsett
+
+Hvis du heller vil gjøre det selv:
+
+```bash
 pip install -r requirements.txt
 cp config.example.yaml config.yaml
-cp .env.example .env
 # Rediger config.yaml (produkter + geo) og .env (Gmail-passord)
 ```
 
 ## Kjør
 
 ```bash
+python run.py --dry-run       # forhåndsvisning i nettleseren
 python run.py                 # send e-post
-python run.py --dry-run       # skriv HTML til stdout, ikke send
 python run.py --help
 ```
 
